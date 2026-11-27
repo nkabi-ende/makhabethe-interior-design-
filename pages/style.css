@@ -16,3 +16,29 @@
 .inspiration figure{max-width:320px;margin-top:16px}.inspiration img{display:block;width:100%;height:auto}
 @media(max-width:820px){.header nav{justify-content:flex-start;gap:24px}.showcase-image{aspect-ratio:1.55}}
 @media(prefers-reduced-motion:reduce){.showcase-image img{transform:none!important}}
+
+/* The original illustrated logo has its own light background. */
+.brand img{display:block;width:144px;height:auto;background:#fbfaf8;border-radius:3px;padding:3px 6px}
+.footer .brand img{width:122px}
+.header nav a,.footer>a:last-child{display:inline-flex;align-items:center;min-height:44px}
+.tile span{overflow-wrap:anywhere}
+@media(max-width:820px){
+  .shell{width:calc(100% - 36px)}
+  .header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:8px;padding-block:12px 0}
+  .header .brand{justify-self:start}
+  .header .brand img{width:110px}
+  .header nav{grid-column:1/-1;margin:0;padding:0;gap:26px}
+  .header .outline{grid-column:2;grid-row:1;min-height:44px;padding-inline:14px}
+  .hero{padding-top:28px;padding-bottom:32px}
+  .hero h1{font-size:clamp(2.8rem,11.4vw,4.8rem);text-wrap:balance}
+  .hero .eyebrow{font-size:.8rem;letter-spacing:.12em}
+  .hero .actions{margin-top:18px;gap:12px 18px}
+  .hero .film-link{padding-block:11px}
+  .hero-frame{aspect-ratio:1.18}
+  .section-heading{align-items:start}
+  .filters button{min-height:44px}
+  .gallery{gap:22px 12px}
+  .tile span{font-size:1.22rem}
+  .contact input,.contact select,.contact textarea{font-size:16px}
+  .film video{height:min(62svh,450px)}
+}
