@@ -29,10 +29,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p public/media
-          cp pages/index.html public/index.html
-          cp pages/media/og-makhabethe.jpg public/media/og-makhabethe.jpg
+          cp -R pages/. public/
           grep -q 'id="gallery"' public/index.html
-          for asset in style.css site.js media/mark.svg media/timber-island.webp media/graphite-and-stone.webp media/fitted-wardrobe.webp media/sage-and-brass.webp media/white-and-walnut.webp media/soft-grey.webp media/charcoal-cabinetry.webp media/video-poster.webp media/walkthrough.mp4; do
+          for asset in media/ribbed-media-wall.webp media/stone-media-wall.webp media/stone-media-wall-detail.webp media/media-wall-build.webp media/media-wall-fitting.webp media/media-wall-inspiration.webp media/navy-kitchen.webp media/timber-island.webp media/graphite-and-stone.webp media/fitted-wardrobe.webp media/sage-and-brass.webp media/white-and-walnut.webp media/soft-grey.webp media/charcoal-cabinetry.webp media/video-poster.webp media/walkthrough.mp4; do
             curl --fail --silent --show-error --location --retry 3 "$SITE_ORIGIN/$asset" -o "public/$asset"
           done
           grep -q 'const projects' public/site.js
