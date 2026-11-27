@@ -59,6 +59,7 @@ filters.forEach(button => button.addEventListener('click', () => {
     tiles[index].hidden = !match;
     return match;
   });
+  document.querySelector('#gallery-status').textContent = visibleProjects.length + ' project photos shown';
   dialog.querySelectorAll('.prev, .next').forEach(control => {
     control.disabled = visibleProjects.length < 2;
   });
@@ -90,6 +91,25 @@ function syncShowcaseMotion() {
 }
 syncShowcaseMotion();
 reducedMotion.addEventListener('change', syncShowcaseMotion);
+
+const featureSwitch = document.querySelector('.feature-switch');
+const featureButtons = [...featureSwitch.querySelectorAll('button')];
+const featureImage = document.querySelector('#featured-image');
+const featureCaption = document.querySelector('#featured-caption');
+featureSwitch.hidden = false;
+featureButtons.forEach(button => button.addEventListener('click', () => {
+  if (button.getAttribute('aria-pressed') === 'true') return;
+  featureButtons.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+  featureImage.src = 'media/' + button.dataset.feature + '.webp';
+  featureImage.alt = button.dataset.alt;
+  featureImage.dataset.feature = button.dataset.feature;
+  featureCaption.textContent = button.dataset.title;
+}));
+
+const serviceSelect = document.querySelector('#service');
+document.querySelectorAll('.service-quote').forEach(link => link.addEventListener('click', () => {
+  serviceSelect.value = link.closest('details').querySelector('summary').textContent.trim();
+}));
 
 document.querySelector('#quote').addEventListener('submit', event => {
   event.preventDefault();

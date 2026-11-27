@@ -21,20 +21,31 @@
 <script defer src="site.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header class="shell header">
   <a class="brand" href="#" aria-label="Makhabethe Interior Design home"><img src="media/original-logo.webp" alt="Makhabethe Interior Design · Kitchen Cupboards" width="702" height="492"></a>
   <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#services">Services</a></nav>
   <a class="button outline" href="#contact">Free quote</a>
 </header>
-<main>
+<main id="main-content">
 <section class="hero shell" aria-labelledby="intro">
   <div class="hero-copy">
-    <p class="eyebrow">BESPOKE INTERIORS · KWAZULU-NATAL</p>
-    <h1 id="intro">Designed for<br>your <em>lifestyle.</em></h1>
-    <p class="lede">Kitchen suites, TV units and cabinetry made to fit your home.</p>
-    <div class="actions"><a class="button gold" href="#contact">Get a free quote</a><a class="film-link" href="#work">View projects</a></div>
+    <p class="eyebrow">Newlands West, Durban</p>
+    <h1 id="intro">Interiors made<br>to <em>fit.</em></h1>
+    <p class="lede">Custom kitchens, fitted cabinetry, and TV units designed around your room and how you use it.</p>
+    <div class="actions"><a class="button gold" href="#contact">Get a free quote</a><a class="film-link" href="#work">Explore projects</a></div>
   </div>
-  <figure class="hero-frame"><img fetchpriority="high" src="media/timber-island.webp" alt="Bespoke kitchen with a timber-slatted island and warm pendant lighting"><figcaption>Timber island kitchen</figcaption></figure>
+  <div class="hero-studio">
+    <figure class="hero-frame">
+      <img id="featured-image" fetchpriority="high" src="media/timber-island.webp" alt="Bespoke kitchen with a timber-slatted island and warm pendant lighting" width="960" height="1280">
+      <figcaption id="featured-caption" aria-live="polite">Timber island kitchen</figcaption>
+    </figure>
+    <div class="feature-switch" aria-label="Featured projects" hidden>
+      <button type="button" aria-pressed="true" data-feature="timber-island" data-title="Timber island kitchen" data-alt="Bespoke kitchen with a timber-slatted island and warm pendant lighting">Kitchens</button>
+      <button type="button" aria-pressed="false" data-feature="ribbed-media-wall" data-title="Backlit TV wall and console" data-alt="Fitted TV wall with ribbed panels and gloss floating cabinetry">TV units</button>
+      <button type="button" aria-pressed="false" data-feature="fitted-wardrobe" data-title="Full-height fitted wardrobe" data-alt="Grey fitted wardrobe with full-height doors and open storage shelves">Cabinetry</button>
+    </div>
+  </div>
 </section>
 <section id="work" class="paper">
   <div class="shell section">
@@ -43,28 +54,29 @@
       <div class="showcase-image"><img class="showcase-parallax" src="media/ribbed-media-wall.webp" loading="lazy" alt="Backlit TV wall with vertical panelling, floating cabinetry and a display tower"></div>
       <figcaption>Fitted TV unit with backlit wall panelling</figcaption>
     </figure>
+    <p id="gallery-status" class="visually-hidden" aria-live="polite"></p>
     <div class="gallery" id="gallery"></div>
     <details class="inspiration"><summary>TV wall design inspiration</summary><figure><img src="media/media-wall-inspiration.webp" loading="lazy" alt="Reference media wall with illuminated display cabinets"><figcaption>Design reference by @samsmithwoodworks.gh1</figcaption></figure></details>
   </div>
 </section>
 <section id="film" class="shell section film">
-  <div><p class="eyebrow">PROJECT WALKTHROUGH</p><h2>Step inside.</h2><p class="lede">Take a closer look at the cabinetry, finishes and layout in this project walkthrough.</p></div>
+  <div><p class="eyebrow">PROJECT WALKTHROUGH</p><h2>Step inside.</h2><p class="lede">See the cabinetry, finishes and layout up close in a 90-second walkthrough.</p></div>
   <video controls playsinline preload="none" poster="media/video-poster.webp" aria-label="Makhabethe project walkthrough"><source src="media/walkthrough.mp4" type="video/mp4"><a href="media/walkthrough.mp4">Download the walkthrough</a></video>
 </section>
 <section id="services" class="paper"><div class="shell section services"><div><p class="eyebrow">WHAT WE MAKE</p><h2>Made to fit.</h2><p>Bespoke designs, quality materials and premium finishes. We focus on skilled craftsmanship, attention to detail and on-time delivery.</p></div>
   <div class="offerings">
-    <details open><summary>Kitchen suites &amp; kitchen cupboards</summary><p>Made-to-measure kitchens including fitted cupboards, islands, pantries and appliance surrounds.</p></details>
-    <details><summary>Built-in cabinets &amp; cupboards</summary><p>Fitted cabinetry for bedrooms, living spaces and awkward alcoves. Ask about linen cupboards, shelving and utility storage.</p></details>
-    <details><summary>TV stands, media units &amp; wall panels</summary><p>Freestanding or fitted TV stands, floating consoles, display shelving and feature wall panels.</p></details>
-    <details><summary>Chests of drawers</summary><p>Made-to-measure drawer units for bedrooms, dressing areas and other spaces that need organised storage.</p></details>
-    <details><summary>Walk-in closets &amp; wardrobes</summary><p>Hanging space, open shelves and fitted drawers planned around your room and what you need to store.</p></details>
-    <details><summary>Bathroom vanities &amp; storage</summary><p>Custom vanity cabinets and practical bathroom storage sized for your layout.</p></details>
-    <details><summary>Custom furniture &amp; joinery</summary><p>Ask about sideboards, display cabinets, home-office shelving and other made-to-measure pieces.</p></details>
+    <details open><summary>Kitchen suites &amp; kitchen cupboards</summary><p>Made-to-measure kitchens including fitted cupboards, islands, pantries and appliance surrounds.</p><a class="service-quote" href="#quote">Request a quote for this service</a></details>
+    <details><summary>Built-in cabinets &amp; cupboards</summary><p>Fitted cabinetry for bedrooms, living spaces and awkward alcoves. Ask about linen cupboards, shelving and utility storage.</p><a class="service-quote" href="#quote">Request a quote for this service</a></details>
+    <details><summary>TV stands, media units &amp; wall panels</summary><p>Freestanding or fitted TV stands, floating consoles, display shelving and feature wall panels.</p><a class="service-quote" href="#quote">Request a quote for this service</a></details>
+    <details><summary>Chests of drawers</summary><p>Made-to-measure drawer units for bedrooms, dressing areas and other spaces that need organised storage.</p><a class="service-quote" href="#quote">Request a quote for this service</a></details>
+    <details><summary>Walk-in closets &amp; wardrobes</summary><p>Hanging space, open shelves and fitted drawers planned around your room and what you need to store.</p><a class="service-quote" href="#quote">Request a quote for this service</a></details>
+    <details><summary>Bathroom vanities &amp; storage</summary><p>Custom vanity cabinets and practical bathroom storage sized for your layout.</p><a class="service-quote" href="#quote">Request a quote for this service</a></details>
+    <details><summary>Custom furniture &amp; joinery</summary><p>Ask about sideboards, display cabinets, home-office shelving and other made-to-measure pieces.</p><a class="service-quote" href="#quote">Request a quote for this service</a></details>
   </div>
 </div></section>
 <section id="contact" class="shell section contact">
   <div><p class="eyebrow">NEWLANDS WEST · SERVING KZN &amp; SURROUNDING AREAS</p><h2>Let’s plan<br>your space.</h2><p>Visit our showroom at 81 Fairydene Avenue, Riverdene, Newlands West.</p><div class="actions"><a href="tel:+27765415489">076 541 5489</a><a href="https://www.google.com/maps/search/?api=1&amp;query=81+Fairydene+Avenue+Riverdene+Newlands+West" target="_blank" rel="noopener">Get directions</a></div></div>
-  <form id="quote"><h3>Request a free quote</h3><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="80"><label for="service">Project type</label><select id="service" name="service"><option>Kitchen suites &amp; kitchen cupboards</option><option>Built-in cabinets &amp; cupboards</option><option>TV stands, media units &amp; wall panels</option><option>Chests of drawers</option><option>Walk-in closets &amp; wardrobes</option><option>Bathroom vanities &amp; storage</option><option>Custom furniture &amp; joinery</option></select><label for="brief">Tell us about your space</label><textarea id="brief" name="brief" rows="3" maxlength="600" placeholder="Suburb, approximate dimensions or the finish you have in mind"></textarea><button class="button gold" type="submit">Continue on WhatsApp</button></form>
+  <form id="quote"><h3>Request a free quote</h3><p class="quote-help">Add a few details and we’ll prepare your message for WhatsApp.</p><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="80"><label for="service">Project type</label><select id="service" name="service"><option>Kitchen suites &amp; kitchen cupboards</option><option>Built-in cabinets &amp; cupboards</option><option>TV stands, media units &amp; wall panels</option><option>Chests of drawers</option><option>Walk-in closets &amp; wardrobes</option><option>Bathroom vanities &amp; storage</option><option>Custom furniture &amp; joinery</option></select><label for="brief">Tell us about your space <span class="optional">(optional)</span></label><textarea id="brief" name="brief" rows="3" maxlength="600" placeholder="Suburb, approximate dimensions or the finish you have in mind"></textarea><button class="button gold" type="submit">Continue on WhatsApp</button></form>
 </section>
 </main>
 <footer class="shell footer"><a class="brand" href="#"><img src="media/original-logo.webp" alt="Makhabethe Interior Design · Kitchen Cupboards" width="702" height="492"></a><span>Built to last.</span><a href="https://wa.me/27765415489">WhatsApp us</a></footer>
