@@ -1,0 +1,44 @@
+name: Deploy Makhabethe to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Package the published demo
+        env:
+          SITE_ORIGIN: https://makhabethe-interior-design.angel-nkabinde73.chatgpt.site
+        run: |
+          set -euo pipefail
+          mkdir -p public/media
+          curl --fail --silent --show-error --location --retry 3 "$SITE_ORIGIN/" -o public/index.html
+          grep -q 'id="gallery"' public/index.html
+          for asset in style.css site.js media/mark.svg media/share.jpg media/timber-island.webp media/graphite-and-stone.webp media/fitted-wardrobe.webp media/sage-and-brass.webp media/white-and-walnut.webp media/soft-grey.webp media/charcoal-cabinetry.webp media/video-poster.webp media/walkthrough.mp4; do
+            curl --fail --silent --show-error --location --retry 3 "$SITE_ORIGIN/$asset" -o "public/$asset"
+          done
+          grep -q 'const projects' public/site.js
+          test "$(wc -c < public/media/walkthrough.mp4)" -gt 10000000
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
