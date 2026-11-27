@@ -20,6 +20,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Package the published demo
@@ -28,9 +29,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p public/media
-          curl --fail --silent --show-error --location --retry 3 "$SITE_ORIGIN/" -o public/index.html
+          cp pages/index.html public/index.html
+          cp pages/media/og-makhabethe.jpg public/media/og-makhabethe.jpg
           grep -q 'id="gallery"' public/index.html
-          for asset in style.css site.js media/mark.svg media/share.jpg media/timber-island.webp media/graphite-and-stone.webp media/fitted-wardrobe.webp media/sage-and-brass.webp media/white-and-walnut.webp media/soft-grey.webp media/charcoal-cabinetry.webp media/video-poster.webp media/walkthrough.mp4; do
+          for asset in style.css site.js media/mark.svg media/timber-island.webp media/graphite-and-stone.webp media/fitted-wardrobe.webp media/sage-and-brass.webp media/white-and-walnut.webp media/soft-grey.webp media/charcoal-cabinetry.webp media/video-poster.webp media/walkthrough.mp4; do
             curl --fail --silent --show-error --location --retry 3 "$SITE_ORIGIN/$asset" -o "public/$asset"
           done
           grep -q 'const projects' public/site.js
